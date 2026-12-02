@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flexible Working Arrangements, Job Satisfaction, and Turnover Intentions Questionnaire</title>
+<style>
+  :root{--bg:#eef3f6;--ink:#14263a;--muted:#5a6b7b;--accent:#0f6e78;--accent-ink:#fff;--card:#fff;--line:#c9d6de}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f1a24;--ink:#e6eef4;--muted:#98a9b8;--accent:#4cc3cf;--accent-ink:#0f1a24;--card:#18283a;--line:#2f4457}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif;padding:16px}
+  main{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+  h1{font-size:1.4rem;line-height:1.25;margin:0 0 12px}
+  h2{font-size:1.1rem;margin:20px 0 4px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted);font-size:.92rem}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--accent);padding:12px 18px}
+  button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .primary{background:var(--accent);color:var(--accent-ink);width:100%;margin-top:8px}
+  .ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .bar{height:6px;background:var(--line);border-radius:3px;margin:0 0 16px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:3px;width:0}
+  .item{font-size:1.15rem;min-height:5.5em}
+  .scale{display:grid;gap:8px;margin:8px 0 16px}
+  .scale button{background:transparent;color:var(--ink);text-align:left;display:flex;gap:12px;align-items:center;border-color:var(--line)}
+  .scale button b{min-width:1.4em;font-size:1.2rem}
+  .scale button.on,.scale button:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .score{border-top:1px solid var(--line);padding:12px 0}
+  .score .n{font-size:1.8rem;font-weight:bold}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+
+<section id="p-intro">
+  <h1>Flexible Working Arrangements, Job Satisfaction, and Turnover Intentions Questionnaire</h1>
+  <p>This questionnaire is intended for employees who have the opportunity to use flexible working arrangements (such as flexible working hours, home-based work, teleworking, weekend work, or overtime). Please rate the extent to which you agree or disagree with each statement using a 5-point Likert scale (1 = strongly disagree, 5 = strongly agree). Your responses are completely anonymous and no personal details are collected.</p>
+  <p class="muted">Only your 14 answers, the time, and a random anonymous ID are saved. It takes about 3 minutes. Tapping the button below means you agree to take part.</p>
+  <button class="primary" id="start">I agree and start</button>
+</section>
+
+<section id="p-items" class="hidden">
+  <div class="bar"><i id="bar"></i></div>
+  <p class="muted" id="sub"></p>
+  <p class="muted" id="count"></p>
+  <p class="item" id="text"></p>
+  <div class="scale" id="scale"></div>
+  <button class="ghost" id="back">Back</button>
+</section>
+
+<section id="p-end" class="hidden">
+  <h1>Your results</h1>
+  <div class="score"><div>Flexible Working Arrangements (FWA)</div><div class="n" id="s-fwa"></div>
+    <p class="muted">Range 5–25. A higher score means a more favourable view of flexible working arrangements for you, after items 2, 3 and 4 are reverse-scored.</p></div>
+  <div class="score"><div>Job Satisfaction (JS)</div><div class="n" id="s-js"></div>
+    <p class="muted">Range 5–25. A higher score means you are more satisfied with your job.</p></div>
+  <div class="score"><div>Turnover Intentions (TI)</div><div class="n" id="s-ti"></div>
+    <p class="muted">Range 4–20. A higher score means a stronger intention to leave your current company, after item 14 is reverse-scored.</p></div>
+  <div class="score"><div>Total (all 14 items)</div><div class="n" id="s-total"></div>
+    <p class="muted">Range 14–70. The total adds the three subscale scores. Read the subscale scores separately, because a high total mixes different meanings.</p></div>
+  <p id="status" class="muted" role="status"></p>
+  <button class="ghost hidden" id="retry">Try sending again</button>
+  <p class="muted">Thank you for taking part. You can close this page.</p>
+</section>
+
+</main>
+<script>
+// Paste the Google Apps Script web app URL between the quotes.
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwhxL-P9sCSUIgYNk_aVkUDVs9mrummMebEDafJQ3qtfZhdqGaYEtMjFVoYQr_E-buk/exec";
+
+var ITEMS = [
+ ["FWAs help me to balance life obligations",0,"Flexible work arrangements (FWA)"],
+ ["I can't afford the loss of earnings associated with most flexible work options (R)",1,"Flexible work arrangements (FWA)"],
+ ["FWAs do not suit me because they make me feel disconnected from the workplace (R)",1,"Flexible work arrangements (FWA)"],
+ ["Shorter working hours would negatively affect my career progress in the company where I work (R)",1,"Flexible work arrangements (FWA)"],
+ ["Working with more flexible working hours is essential for me to fulfill family obligations",0,"Flexible work arrangements (FWA)"],
+ ["(JS1) I like the kind of work I do",0,"Job satisfaction (JS)"],
+ ["(JS2) I like my job better than the average worker does",0,"Job satisfaction (JS)"],
+ ["(JS3) I find real enjoyment in my work",0,"Job satisfaction (JS)"],
+ ["(JS4) I feel a great sense of personal satisfaction when I do my job well",0,"Job satisfaction (JS)"],
+ ["(JS5) Considering everything, I am satisfied with my job",0,"Job satisfaction (JS)"],
+ ["(TI1) I often think about leaving my current job",0,"Turnover intentions (TI)"],
+ ["(TI2) I probably won't have a bright future if I stay in this company",0,"Turnover intentions (TI)"],
+ ["(TI3) Maybe next year I will leave my current company and start working for someone else",0,"Turnover intentions (TI)"],
+ ["(TI4) I plan to stay in this company for a longer time to develop my career (R)",1,"Turnover intentions (TI)"]
+];
+var LABELS = ["Strongly disagree","Disagree","Neither agree nor disagree","Agree","Strongly agree"];
+var answers = new Array(ITEMS.length).fill(null);
+var cur = 0, sent = false, sending = false;
+
+function $(id){return document.getElementById(id);}
+function show(id){["p-intro","p-items","p-end"].forEach(function(p){$(p).classList.toggle("hidden",p!==id);});window.scrollTo(0,0);}
+
+function render(){
+  $("sub").textContent = ITEMS[cur][2];
+  $("count").textContent = "Item " + (cur+1) + " of " + ITEMS.length;
+  $("text").textContent = (cur+1) + ". " + ITEMS[cur][0];
+  $("bar").style.width = (cur/ITEMS.length*100) + "%";
+  $("back").classList.toggle("hidden", cur===0);
+  var box = $("scale"); box.innerHTML = "";
+  for (var v=1; v<=5; v++){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = "<b>"+v+"</b><span>"+LABELS[v-1]+"</span>";
+    if (answers[cur]===v) b.className = "on";
+    b.onclick = (function(val){return function(){pick(val);};})(v);
+    box.appendChild(b);
+  }
+}
+function pick(v){
+  answers[cur] = v;
+  if (cur < ITEMS.length-1){ cur++; render(); } else { finish(); }
+}
+$("start").onclick = function(){ cur=0; show("p-items"); render(); };
+$("back").onclick = function(){ if(cur>0){cur--; render();} };
+
+function score(){
+  var s = answers.map(function(v,i){return ITEMS[i][1] ? 6-v : v;});
+  var add = function(a,b){var t=0; for(var i=a;i<=b;i++) t+=s[i-1]; return t;};
+  var f=add(1,5), j=add(6,10), t=add(11,14);
+  return {fwa:f, js:j, ti:t, total:f+j+t};
+}
+function finish(){
+  var r = score();
+  $("s-fwa").textContent = r.fwa + " / 25";
+  $("s-js").textContent = r.js + " / 25";
+  $("s-ti").textContent = r.ti + " / 20";
+  $("s-total").textContent = r.total + " / 70";
+  show("p-end");
+  send();
+}
+function send(){
+  if (sent || sending) return;
+  if (SCRIPT_URL.indexOf("PASTE_") === 0){ $("status").textContent = "Your answers could not be saved because the page is not connected to a sheet yet."; return; }
+  sending = true;
+  $("retry").classList.add("hidden");
+  $("status").textContent = "Sending your answers…";
+  fetch(SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({answers:answers})})
+    .then(function(){ sent = true; sending = false; $("status").textContent = "Your answers were sent."; })
+    .catch(function(){ sending = false; $("status").textContent = "Your answers were not sent. Check your connection and try again."; $("retry").classList.remove("hidden"); });
+}
+$("retry").onclick = send;
+</script>
+</body>
+</html>
